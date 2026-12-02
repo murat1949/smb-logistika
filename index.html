@@ -13,6 +13,8 @@
 <style>
 #installApp{display:none;position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;border:0;border-radius:14px;padding:14px 16px;background:#2C3E6F;color:#fff;font:700 14px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;align-items:center;justify-content:center;gap:9px;box-shadow:0 10px 24px rgba(0,0,0,.28);cursor:pointer}
 #installApp.show{display:flex}
+button,input,select,textarea{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif,'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji','Noto Emoji'}
+.header-logo,.header-date{cursor:pointer}
 body:has(#startSplash.hidden) #installApp,body:has(#startSplash.hidden) #installHelp{display:none!important}
 #installHelp{display:none;position:fixed;left:16px;right:16px;bottom:74px;z-index:9999;margin:0;padding:10px 14px;background:#fff;border-radius:10px;text-align:center;color:#333;font-size:12.5px;line-height:1.4;box-shadow:0 6px 18px rgba(0,0,0,.22)}
 #installHelp.show{display:block}
@@ -638,7 +640,7 @@ body:has(#startSplash.hidden) #installApp,body:has(#startSplash.hidden) #install
 
 <div class="header">
   <div class="header-top">
-    <div class="header-logo">
+    <div class="header-logo" onclick="returnToSplash()" title="На заставку">
       <span class="logo-icon">🚛</span>
       <div>
         <div class="logo-text" id="companyName">Центр управления</div>
@@ -653,7 +655,7 @@ body:has(#startSplash.hidden) #installApp,body:has(#startSplash.hidden) #install
       <div class="live-badge"><div class="live-dot"></div> LIVE</div>
     </div>
   </div>
-  <div class="header-date" id="headerDate">Загрузка...</div>
+  <div class="header-date" id="headerDate" onclick="returnToSplash()" title="На заставку">Загрузка...</div>
 </div>
 
 <!-- ГЛАВНАЯ -->
