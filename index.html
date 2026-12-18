@@ -1328,7 +1328,19 @@ function renderDashboard(d) {
 }
 
 async function sendTelegramReport() {
-  showToast('📤 Отчёт: функция через Supabase Edge Functions (в разработке)');
+  showToast('📤 Отправляю отчёт в Telegram...');
+  try {
+    const r = await fetch(`${SUPABASE_URL}/functions/v1/logistika-report`, {
+      method: 'POST',
+      headers: { 'apikey': SUPABASE_KEY, 'Content-Type': 'application/json' },
+      body: '{}'
+    });
+    const j = await r.json().catch(() => ({}));
+    if (r.ok && j.ok) showToast('✅ Отчёт отправлен в Telegram');
+    else showToast('⚠️ Не удалось отправить: ' + (j.error || r.status));
+  } catch (e) {
+    showToast('⚠️ Нет связи с сервером отчётов');
+  }
 }
 
 async function submitZayavka() {
